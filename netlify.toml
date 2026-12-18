@@ -1,0 +1,10 @@
+[build]
+  publish = "."
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/"
+  to = "/MA_03_mi_estilo_de_presencia.html"
+  status = 200
