@@ -187,7 +187,7 @@ async function generar(){
   if(!hecho){
     try{
       const ctrl = new AbortController(); const t = setTimeout(()=>ctrl.abort(), 45000);
-      const r = await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({prompt}), signal:ctrl.signal});
+      const r = await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({respuestas:ans}), signal:ctrl.signal});
       clearTimeout(t);
       if(r.ok){ const j = await r.json(); if(j && j.text){ out.textContent = limpiar(j.text); hecho = true; } }
     }catch(e){}
